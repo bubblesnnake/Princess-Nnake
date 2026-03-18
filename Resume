@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CX Portfolio | Princess Nnake</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --teal: #0d9488; --teal-light: #ccfbf1; --teal-mid: #5eead4;
+    --dark: #0f172a; --mid: #475569; --soft: #94a3b8;
+    --bg: #f8fafc; --white: #ffffff;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--dark); overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 18px 40px; display: flex; align-items: center; justify-content: space-between;
+    background: rgba(15,23,42,0.96); backdrop-filter: blur(12px);
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--teal-mid); }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { color: var(--soft); text-decoration: none; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--teal-mid); }
+
+  .hero {
+    min-height: 100vh; background: linear-gradient(135deg, #0f172a 0%, #134e4a 60%, #0f766e 100%);
+    display: flex; align-items: center; padding: 120px 40px 80px; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(13,148,136,0.15) 0%, transparent 70%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .hero-content { max-width: 620px; z-index: 1; }
+  .hero-tag {
+    display: inline-block; margin-bottom: 24px; padding: 6px 18px; border-radius: 100px;
+    border: 1px solid rgba(94,234,212,0.4); font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal-mid);
+  }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.1; color: #fff; margin-bottom: 24px; }
+  .hero h1 em { color: var(--teal-mid); font-style: italic; }
+  .hero-sub { font-size: 1.05rem; color: rgba(255,255,255,0.7); line-height: 1.7; margin-bottom: 40px; font-weight: 300; }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    padding: 14px 32px; border-radius: 4px; background: var(--teal); color: #fff;
+    font-weight: 600; font-size: 0.88rem; letter-spacing: 0.04em; text-decoration: none;
+    transition: all 0.2s; border: 2px solid var(--teal);
+  }
+  .btn-primary:hover { background: #0f766e; transform: translateY(-2px); }
+  .btn-outline {
+    padding: 14px 32px; border-radius: 4px; background: transparent; color: var(--teal-mid);
+    font-weight: 600; font-size: 0.88rem; text-decoration: none; transition: all 0.2s;
+    border: 2px solid rgba(94,234,212,0.4);
+  }
+  .btn-outline:hover { border-color: var(--teal-mid); transform: translateY(-2px); }
+  .hero-stats {
+    position: absolute; right: 40px; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 20px;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(94,234,212,0.15);
+    border-radius: 12px; padding: 20px 28px; text-align: center; backdrop-filter: blur(8px);
+  }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2.4rem; color: var(--teal-mid); line-height: 1; }
+  .stat-label { font-size: 0.68rem; color: rgba(255,255,255,0.5); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 6px; }
+
+  section { padding: 80px 40px; }
+  .section-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--teal); margin-bottom: 14px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3.5vw, 2.6rem); color: var(--dark); margin-bottom: 16px; line-height: 1.2; }
+  .section-sub { color: var(--mid); font-size: 0.95rem; line-height: 1.7; max-width: 540px; }
+  .divider { width: 48px; height: 3px; background: var(--teal); margin: 16px 0 36px; }
+
+  .services { background: var(--white); }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 48px; }
+  .service-card {
+    background: var(--bg); border: 1px solid #e2e8f0; border-radius: 12px; padding: 32px;
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--teal); transform: scaleX(0); transition: transform 0.3s; transform-origin: left;
+  }
+  .service-card:hover { transform: translateY(-5px); box-shadow: 0 16px 36px rgba(13,148,136,0.1); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon { font-size: 2.2rem; margin-bottom: 16px; display: block; }
+  .service-card h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--dark); margin-bottom: 10px; }
+  .service-card p { color: var(--mid); font-size: 0.87rem; line-height: 1.7; }
+  .service-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .tag { padding: 3px 10px; border-radius: 100px; background: var(--teal-light); color: var(--teal); font-size: 0.7rem; font-weight: 600; }
+
+  .experience { background: var(--dark); }
+  .experience .section-title { color: #fff; }
+  .experience .section-sub { color: var(--soft); }
+  .experience .section-label { color: var(--teal-mid); }
+  .timeline { margin-top: 48px; position: relative; }
+  .timeline::before { content: ''; position: absolute; left: 20px; top: 0; bottom: 0; width: 2px; background: rgba(94,234,212,0.2); }
+  .timeline-item { padding-left: 60px; margin-bottom: 48px; position: relative; }
+  .timeline-dot {
+    position: absolute; left: 10px; top: 6px; width: 20px; height: 20px; border-radius: 50%;
+    background: var(--teal); border: 3px solid var(--dark); box-shadow: 0 0 0 4px rgba(13,148,136,0.2);
+  }
+  .timeline-period { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal-mid); margin-bottom: 6px; }
+  .timeline-role { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: #fff; margin-bottom: 4px; }
+  .timeline-company { font-size: 0.88rem; color: var(--teal); font-weight: 600; margin-bottom: 12px; }
+  .timeline-desc { color: rgba(255,255,255,0.6); font-size: 0.88rem; line-height: 1.7; }
+  .timeline-wins { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .win-badge {
+    padding: 5px 14px; border-radius: 100px;
+    background: rgba(13,148,136,0.15); border: 1px solid rgba(13,148,136,0.3);
+    color: var(--teal-mid); font-size: 0.75rem; font-weight: 500;
+  }
+
+  .cases { background: var(--bg); }
+  .cases-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 48px; }
+  .case-card { background: var(--white); border-radius: 14px; overflow: hidden; border: 1px solid #e2e8f0; transition: all 0.3s; }
+  .case-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+  .case-header { padding: 28px 28px 18px; background: linear-gradient(135deg, #0f172a, #134e4a); }
+  .case-category { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal-mid); margin-bottom: 8px; }
+  .case-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: #fff; line-height: 1.3; }
+  .case-body { padding: 24px 28px; }
+  .case-challenge { font-size: 0.84rem; color: var(--mid); line-height: 1.6; margin-bottom: 18px; }
+  .case-results { display: flex; gap: 16px; flex-wrap: wrap; }
+  .result { text-align: center; flex: 1; min-width: 72px; padding: 14px 10px; background: var(--bg); border-radius: 8px; }
+  .result-num { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--teal); font-weight: 700; }
+  .result-desc { font-size: 0.67rem; color: var(--soft); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  .testimonials { background: var(--white); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 48px; }
+  .testimonial { padding: 32px; border-radius: 12px; background: var(--bg); border-left: 4px solid var(--teal); position: relative; }
+  .quote-mark { font-family: 'Playfair Display', serif; font-size: 4.5rem; color: var(--teal-light); position: absolute; top: -6px; right: 24px; line-height: 1; }
+  .testimonial p { color: var(--mid); font-size: 0.88rem; line-height: 1.8; font-style: italic; margin-bottom: 18px; }
+  .testimonial-author { font-weight: 600; color: var(--dark); font-size: 0.84rem; }
+  .testimonial-role { font-size: 0.76rem; color: var(--soft); }
+
+  .cta-section { background: linear-gradient(135deg, #0d9488, #0f766e); text-align: center; padding: 80px 40px; }
+  .cta-section h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem); color: #fff; margin-bottom: 16px; }
+  .cta-section p { color: rgba(255,255,255,0.8); font-size: 1rem; margin-bottom: 36px; }
+  .cta-section .btn-primary { background: #fff; color: var(--teal); border-color: #fff; font-size: 1rem; padding: 16px 44px; }
+  .cta-section .btn-primary:hover { background: var(--teal-light); }
+
+  footer { background: var(--dark); padding: 40px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .footer-name { font-family: 'Playfair Display', serif; color: var(--teal-mid); font-size: 1rem; }
+  .footer-copy { color: var(--soft); font-size: 0.78rem; }
+
+  .fade-up { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Princess Nnake</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#cases">Work</a></li>
+    <li><a href="#contact">Hire Me</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Available for Freelance · Ghana / Nigeria</div>
+    <h1>I turn <em>frustrated customers</em> into loyal advocates.</h1>
+    <p class="hero-sub">Hi, I'm <strong style="color:#5eead4">Princess Nnake</strong>, a Customer Experience Manager with 4+ years across AI, investment, and professional services. I build the systems, processes, and culture that make clients stay and refer others.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">Work With Me</a>
+      <a href="#cases" class="btn-outline">See My Work</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div class="stat-num">94%</div>
+      <div class="stat-label">Client Retention</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">4+</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">34+</div>
+      <div class="stat-label">Accounts Saved</div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="fade-up">
+    <div class="section-label">What I Offer</div>
+    <h2 class="section-title">CX Solutions That Move The Needle</h2>
+    <div class="divider"></div>
+    <p class="section-sub">Whether you need a full CX overhaul or targeted support, I bring strategic thinking with hands-on execution.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <span class="service-icon">🗺️</span>
+      <h3>CX Audit & Strategy</h3>
+      <p>I map your current customer journey, identify friction points, and deliver a prioritised roadmap to transform your CX from reactive to proactive.</p>
+      <div class="service-tags"><span class="tag">Journey Mapping</span><span class="tag">Gap Analysis</span><span class="tag">Roadmap</span></div>
+    </div>
+    <div class="service-card fade-up">
+      <span class="service-icon">🚀</span>
+      <h3>Onboarding Design</h3>
+      <p>Build onboarding programmes that get customers to value faster, reduce early churn triggers, and set the tone for a long-term relationship.</p>
+      <div class="service-tags"><span class="tag">SaaS</span><span class="tag">B2B</span><span class="tag">Playbooks</span></div>
+    </div>
+    <div class="service-card fade-up">
+      <span class="service-icon">📊</span>
+      <h3>NPS & CSAT Programs</h3>
+      <p>Design, implement, and manage voice-of-customer programs that give you actionable data, not just vanity metrics, to drive decisions.</p>
+      <div class="service-tags"><span class="tag">NPS</span><span class="tag">CSAT</span><span class="tag">CES</span></div>
+    </div>
+    <div class="service-card fade-up">
+      <span class="service-icon">🔥</span>
+      <h3>Escalation Management</h3>
+      <p>Experienced in handling high-stakes, emotionally charged situations. I de-escalate, recover trust, and turn near-churned accounts into long-term clients.</p>
+      <div class="service-tags"><span class="tag">Crisis Management</span><span class="tag">Retention</span></div>
+    </div>
+    <div class="service-card fade-up">
+      <span class="service-icon">👥</span>
+      <h3>Team Training & SOPs</h3>
+      <p>Create the standard operating procedures, tone-of-voice guides, and training materials your team needs to deliver consistent, exceptional service.</p>
+      <div class="service-tags"><span class="tag">SOPs</span><span class="tag">Training</span><span class="tag">QA</span></div>
+    </div>
+    <div class="service-card fade-up">
+      <span class="service-icon">⚙️</span>
+      <h3>Interim CX Manager</h3>
+      <p>Need an experienced CX leader while you hire? I can step in as a fractional or interim manager and keep your CX function running at full strength.</p>
+      <div class="service-tags"><span class="tag">Fractional</span><span class="tag">Interim</span><span class="tag">Leadership</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="experience" id="experience">
+  <div class="fade-up">
+    <div class="section-label">Background</div>
+    <h2 class="section-title">Built Across Demanding Sectors</h2>
+    <div class="divider"></div>
+    <p class="section-sub">From AI-powered finance platforms to global investment firms. CX excellence delivered in environments where clients expect nothing less than extraordinary. LLB · BL · CBAP certified.</p>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item fade-up">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">2024 – 2025</div>
+      <div class="timeline-role">Customer Experience Lead</div>
+      <div class="timeline-company">Aiera.com · AI Market Intelligence</div>
+      <div class="timeline-desc">Lead CX for a portfolio of enterprise and mid-market clients at an AI-powered platform serving institutional investors. Own the full client lifecycle from onboarding to renewal, with a 94% retention rate.</div>
+      <div class="timeline-wins">
+        <span class="win-badge">94% retention rate</span>
+        <span class="win-badge">35% faster onboarding</span>
+        <span class="win-badge">34+ at-risk accounts saved</span>
+        <span class="win-badge">NPS programme built from zero</span>
+      </div>
+    </div>
+    <div class="timeline-item fade-up">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">2022 – 2024</div>
+      <div class="timeline-role">Customer Experience Manager</div>
+      <div class="timeline-company">Seraphim Holdings · Space-Tech Investment</div>
+      <div class="timeline-desc">Managed stakeholder and investor communications for a leading space-tech VC. Standardised CX delivery, created client communication templates, and led a service recovery initiative following a major operational disruption.</div>
+      <div class="timeline-wins">
+        <span class="win-badge">Full SOP documentation</span>
+        <span class="win-badge">Investor stakeholder comms</span>
+        <span class="win-badge">Service recovery lead</span>
+      </div>
+    </div>
+    <div class="timeline-item fade-up">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">2020 – 2022</div>
+      <div class="timeline-role">Customer Experience Pesonnel</div>
+      <div class="timeline-company">Eikon Grae · Professional Services</div>
+      <div class="timeline-desc">Built the CX function from the ground up, creating escalation procedures, feedback loops, and a team culture focused on client obsession. Managed a team of customer-facing representatives and VIP account relationships.</div>
+      <div class="timeline-wins">
+        <span class="win-badge">CX function built from scratch</span>
+        <span class="win-badge">40% faster response time</span>
+        <span class="win-badge">22% increase in repeat business</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cases" id="cases">
+  <div class="fade-up">
+    <div class="section-label">Case Studies</div>
+    <h2 class="section-title">Real Problems. Real Results.</h2>
+    <div class="divider"></div>
+    <p class="section-sub">Here's how I've approached and solved common CX challenges across different client environments.</p>
+  </div>
+  <div class="cases-grid">
+    <div class="case-card fade-up">
+      <div class="case-header">
+        <div class="case-category">SaaS / Onboarding</div>
+        <div class="case-title">Slashing Time-to-Value for Enterprise SaaS Clients</div>
+      </div>
+      <div class="case-body">
+        <p class="case-challenge"><strong>Challenge:</strong> New enterprise clients were taking 8+ weeks to become active users, leading to early dissatisfaction and high 90-day churn risk. Designed a structured 4-week onboarding programme with milestone check-ins, training resources, and executive sponsor alignment calls.</p>
+        <div class="case-results">
+          <div class="result"><div class="result-num">35%</div><div class="result-desc">Faster onboarding</div></div>
+          <div class="result"><div class="result-num">40%</div><div class="result-desc">Less churn risk</div></div>
+          <div class="result"><div class="result-num">+18</div><div class="result-desc">CSAT points</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="case-card fade-up">
+      <div class="case-header">
+        <div class="case-category">Retention / At-Risk Management</div>
+        <div class="case-title">Saving 34+ Enterprise Accounts from Cancellation</div>
+      </div>
+      <div class="case-body">
+        <p class="case-challenge"><strong>Challenge:</strong> No early-warning system existed for identifying clients about to churn. Implemented a health-score model tracking login frequency, support ticket volume, and NPS signals. Launched proactive outreach for at-risk accounts with tailored recovery playbooks.</p>
+        <div class="case-results">
+          <div class="result"><div class="result-num">34+</div><div class="result-desc">Accounts saved</div></div>
+          <div class="result"><div class="result-num">94%</div><div class="result-desc">Retention rate</div></div>
+          <div class="result"><div class="result-num">6-fig</div><div class="result-desc">ARR protected</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="case-card fade-up">
+      <div class="case-header">
+        <div class="case-category">Team / Operations</div>
+        <div class="case-title">40% Faster Response Times Through Workflow Redesign</div>
+      </div>
+      <div class="case-body">
+        <p class="case-challenge"><strong>Challenge:</strong> Support team was managing inbound requests manually via email with no ticketing system, causing delayed responses and client frustration. Implemented a CRM ticketing workflow, built response templates, and introduced SLA targets with team dashboards.</p>
+        <div class="case-results">
+          <div class="result"><div class="result-num">40%</div><div class="result-desc">Faster responses</div></div>
+          <div class="result"><div class="result-num">95%</div><div class="result-desc">SLA adherence</div></div>
+          <div class="result"><div class="result-num">22%</div><div class="result-desc">More repeat biz</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="fade-up">
+    <div class="section-label">Social Proof</div>
+    <h2 class="section-title">What Colleagues Say</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial fade-up">
+      <div class="quote-mark">"</div>
+      <p>Princess is the kind of CX professional who makes everything look effortless. Her clients absolutely loved her. She had a way of making each one feel like they were her only priority. Working alongside her at Aiera, I saw firsthand how her proactive communication and genuine care turned even difficult situations into wins. She's reliable, sharp, and a pleasure to work with.</p>
+      <div class="testimonial-author">Faith Azike</div>
+      <div class="testimonial-role">Colleague, Aiera.com</div>
+    </div>
+    <div class="testimonial fade-up">
+      <div class="quote-mark">"</div>
+      <p>Princess brought a calm, steady energy to our team that made everything run more smoothly. Clients consistently praised their interactions with her. She has a rare ability to understand what people need before they even articulate it. Her reliability is unmatched; when Princess is on something, you know it's handled.</p>
+      <div class="testimonial-author">Favour Godfrey</div>
+      <div class="testimonial-role">Colleague, Eikon Grae</div>
+    </div>
+    <div class="testimonial fade-up">
+      <div class="quote-mark">"</div>
+      <p>I've worked with many CX professionals over the years, but Princess stands out for the trust she builds, both with clients and internally. Workflows that used to be chaotic became smooth and consistent under her watch. Clients didn't just stay; they referred others. That's the clearest sign of great CX work.</p>
+      <div class="testimonial-author">Monica Anyango</div>
+      <div class="testimonial-role">Colleague, Seraphim Holdings</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="contact">
+  <h2>Ready to transform your customer experience?</h2>
+  <p>Let's talk about what you need. I respond within 24 hours.</p>
+  <a href="/cdn-cgi/l/email-protection#9ccaf5ffe8f3eef5fdf1fde9eef5fff9a9dcfbf1fdf5f0b2fff3f1" class="btn-primary">📩 Get In Touch</a>
+</section>
+
+<footer>
+  <div class="footer-name">Princess Nnake · CX Manager</div>
+  <div class="footer-copy">LLB · BL · CBAP · Ghana / Nigeria · Available for freelance worldwide</div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.cl
